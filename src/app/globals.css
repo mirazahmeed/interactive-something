@@ -1,26 +1,403 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-pink-50: #FFE5EC;
+  --color-pink-100: #FFC2D1;
+  --color-pink-200: #FFB3C6;
+  --color-pink-300: #FB6F92;
+  --color-pink-400: #e85d7f;
+  --color-pink-500: #d44a6c;
+  --color-white: #FFFFFF;
+
+  --font-playfair: 'Playfair Display', serif;
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-inter: 'Inter', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter);
+  background: linear-gradient(135deg, #FFE5EC 0%, #FFC2D1 30%, #FFB3C6 60%, #FFE5EC 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #4a2033;
+}
+
+/* Selection Color */
+::selection {
+  background-color: #FB6F92;
+  color: white;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFE5EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #FB6F92;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e85d7f;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  box-shadow:
+    0 8px 32px rgba(251, 111, 146, 0.15),
+    0 2px 8px rgba(251, 111, 146, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.glass-card-strong {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 48px rgba(251, 111, 146, 0.2),
+    0 4px 12px rgba(251, 111, 146, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Glow Effect */
+.glow-pink {
+  box-shadow:
+    0 0 20px rgba(251, 111, 146, 0.4),
+    0 0 40px rgba(251, 111, 146, 0.2),
+    0 0 60px rgba(251, 111, 146, 0.1);
+}
+
+.glow-pink-strong {
+  box-shadow:
+    0 0 30px rgba(251, 111, 146, 0.6),
+    0 0 60px rgba(251, 111, 146, 0.3),
+    0 0 90px rgba(251, 111, 146, 0.15);
+}
+
+/* Text Gradient */
+.text-gradient-pink {
+  background: linear-gradient(135deg, #FB6F92 0%, #e85d7f 50%, #d44a6c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Floating Heart Animation */
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(90vh) translateX(10px) rotate(10deg) scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(50vh) translateX(-20px) rotate(-15deg) scale(1);
+  }
+  90% {
+    opacity: 0.3;
+    transform: translateY(10vh) translateX(15px) rotate(20deg) scale(0.9);
+  }
+  100% {
+    transform: translateY(-10vh) translateX(-10px) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Sparkle Animation */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(251, 111, 146, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(251, 111, 146, 0.6), 0 0 60px rgba(251, 111, 146, 0.3);
+  }
+}
+
+/* Ring Sparkle */
+@keyframes ringSparkle {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+  }
+  50% {
+    filter: brightness(1.3) drop-shadow(0 0 25px rgba(255, 215, 0, 0.7));
+  }
+  100% {
+    filter: brightness(1) drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+  }
+}
+
+/* Gentle Float */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Slow Rotate */
+@keyframes slowRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(135deg, #FB6F92 0%, #e85d7f 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 40px;
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(251, 111, 146, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(251, 111, 146, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  color: #FB6F92;
+  border: 2px solid rgba(251, 111, 146, 0.3);
+  border-radius: 50px;
+  padding: 12px 36px;
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary:hover {
+  background: rgba(251, 111, 146, 0.1);
+  border-color: #FB6F92;
+  transform: translateY(-2px);
+}
+
+/* Romantic Dark Mode for Step 6 */
+.dark-romantic {
+  background: linear-gradient(135deg, #1a0a10 0%, #2d1520 30%, #1a0a10 60%, #2d1520 100%);
+  transition: background 2s ease;
+}
+
+/* Celebration Background */
+.celebration-bg {
+  background: linear-gradient(135deg, #FFE5EC 0%, #fff0f5 25%, #FFC2D1 50%, #FFE5EC 75%, #fff0f5 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Particle container */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Progress dots */
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-dot-active {
+  background: #FB6F92;
+  box-shadow: 0 0 10px rgba(251, 111, 146, 0.5);
+}
+
+.progress-dot-inactive {
+  background: rgba(251, 111, 146, 0.2);
+  border: 1px solid rgba(251, 111, 146, 0.3);
+}
+
+/* Calendar styles */
+.calendar-day {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-inter);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.calendar-day:hover:not(.calendar-day-disabled) {
+  background: rgba(251, 111, 146, 0.15);
+  transform: scale(1.1);
+}
+
+.calendar-day-selected {
+  background: linear-gradient(135deg, #FB6F92, #e85d7f) !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(251, 111, 146, 0.4);
+  transform: scale(1.1);
+}
+
+.calendar-day-today {
+  border: 2px solid #FB6F92;
+  font-weight: 700;
+}
+
+.calendar-day-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Music Toggle */
+.music-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(251, 111, 146, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #FB6F92;
+}
+
+.music-toggle:hover {
+  background: rgba(251, 111, 146, 0.15);
+  transform: scale(1.1);
+}
+
+/* Ring animation */
+.ring-container {
+  position: relative;
+  display: inline-block;
+}
+
+.ring-glow {
+  animation: ringSparkle 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .glass-card, .glass-card-strong {
+    border-radius: 16px;
+    margin: 0 8px;
+  }
+
+  .btn-primary {
+    padding: 12px 32px;
+    font-size: 0.9rem;
+  }
+
+  .calendar-day {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
 }
